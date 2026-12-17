@@ -1,6 +1,6 @@
 # mzforge
 
-**`mzforge`** is a standalone, pure-Rust multi-vendor mass spectrometry converter and LC-MS1 feature detector developed by Zamboni Lab at ETH Zurich. It decodes proprietary vendor formats natively without vendor DLLs, Wine, ProteoWizard, or `.NET` runtimes.
+**`mzforge`** is a standalone, multi-vendor mass spectrometry converter and feature detector developed by Zamboni Lab at ETH Zurich. It decodes proprietary vendor formats natively without vendor DLLs, Wine, ProteoWizard, or `.NET` runtimes.
 
 **License**: Copyright (c) 2026 Zamboni Lab, ETH Zurich — distributed under the **mzforge Binary Distribution License 1.0**. See [`LICENSE`](LICENSE).
 
@@ -19,11 +19,11 @@ No external runtimes or vendor libraries are required.
 
 ## Licensing & Execution Modes
 
-`mzforge` requires cryptographic online authorization against the Zamboni Lab licensing server and fails closed (`exit 77`) if offline or unauthorized.
+`mzforge` requires cryptographic online authorization against the Zamboni Lab licensing server.
 
 1. **Default Public Anonymous Mode (`public-anon`, no token required)**:
    - If no issued `mzforge.lic` certificate is configured, converting a proprietary vendor file automatically enrolls an anonymous, 1-machine **`public-anon`** certificate (`public.lic`) over an encrypted channel and caches it in `%APPDATA%\zamboni-mzforge\public.lic` (Windows) or `$XDG_CONFIG_HOME/zamboni-mzforge/public.lic` / `~/.config/zamboni-mzforge/public.lic` (Linux).
-   - Default public rate limits: **30 conversions/day**, **2 queries/minute**, **15s minimum interval**.
+   - Default public rate limits: **2000 conversions/day**.
    - **Permitted under `public-anon`**: converting proprietary vendor inputs (`.wiff2`, Thermo `.raw`, Agilent `.d`, Bruker `.d` TDF, Waters `.raw`, Shimadzu `.lcd`/`.qgd`) to **`mzML`** or **`mzPeak`** only.
    - **Blocked under `public-anon`** (requires an issued `mzforge.lic`): `MGF` export (`--mgf`), `mzML` input conversion, `mzforge info`, and LC-MS1 feature detection/export (`mzforge features`).
 
