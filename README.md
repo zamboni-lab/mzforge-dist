@@ -24,9 +24,8 @@ No external runtimes or vendor libraries are required.
 1. **Default Public Anonymous Mode (`public-anon`, no token required)**:
    - If no issued `mzforge.lic` certificate is configured, converting a proprietary vendor file automatically enrolls an anonymous, 1-machine **`public-anon`** certificate (`public.lic`) over an encrypted channel and caches it in `%APPDATA%\zamboni-mzforge\public.lic` (Windows) or `$XDG_CONFIG_HOME/zamboni-mzforge/public.lic` / `~/.config/zamboni-mzforge/public.lic` (Linux).
    - Default public rate limits: **2000 conversions/day**.
-   - **Permitted under `public-anon`**: converting proprietary vendor inputs (`.wiff2`, Thermo `.raw`, Agilent `.d`, Bruker `.d` TDF, Waters `.raw`, Shimadzu `.lcd`/`.qgd`) to **`mzML`** or **`mzPeak`** only.
-   - **Blocked under `public-anon`** (requires an issued `mzforge.lic`): `MGF` export (`--mgf`), `mzML` input conversion, `mzforge info`, and LC-MS1 feature detection/export (`mzforge features`).
-
+   - **Permitted under `public-anon`**: converting proprietary vendor inputs (`.wiff2`, Thermo `.raw`, Agilent `.d`, Bruker `.d` TDF, Waters `.raw`, Shimadzu `.lcd`/`.qgd`) to **`mzML`** or **`mzPeak`** 
+   
 2. **Issued License Mode (`mzforge.lic` via `mzforge activate`)**:
    - Unlocks all CLI subcommands (`convert` to `mzML`/`mzPeak`/`MGF`, `mzML` inputs, `info`, and `features`) according to the group policy bound to your license.
    - Override certificate locations with `--license <PATH>` / `MZFORGE_LICENSE_FILE` (for `mzforge.lic`), or `MZFORGE_PUBLIC_LICENSE_FILE` (for cached `public.lic`).
