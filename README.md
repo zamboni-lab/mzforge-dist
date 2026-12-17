@@ -2,7 +2,7 @@
 
 **`mzforge`** is a standalone, multi-vendor mass spectrometry converter and feature detector developed by Zamboni Lab at ETH Zurich. It decodes most proprietary vendor formats, centroids of needed, and create compliant mzML, mzPeak, and more.
 
-**License**: Copyright (c) 2026 Zamboni Lab, ETH Zurich — distributed under the **mzforge Binary Distribution License 1.0**. See [`LICENSE`](LICENSE).
+**Copyright & License**: (c) 2026 Zamboni Lab, ETH Zurich — released under the **mzforge Noncommercial Binary License 1.0** (noncommercial academic/evaluation use only; no commercial services, redistribution, reverse engineering, or license circumvention; commercial licenses via Zamboni Lab / ETH Zurich). See [`LICENSE`](LICENSE).
 
 ---
 
