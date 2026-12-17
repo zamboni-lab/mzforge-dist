@@ -1,6 +1,6 @@
 # mzforge
 
-**`mzforge`** is a standalone, multi-vendor mass spectrometry converter and feature detector developed by Zamboni Lab at ETH Zurich. It decodes proprietary vendor formats natively without vendor DLLs, Wine, ProteoWizard, or `.NET` runtimes.
+**`mzforge`** is a standalone, multi-vendor mass spectrometry converter and feature detector developed by Zamboni Lab at ETH Zurich. It decodes most proprietary vendor formats, centroids of needed, and create compliant mzML, mzPeak, and more.
 
 **License**: Copyright (c) 2026 Zamboni Lab, ETH Zurich — distributed under the **mzforge Binary Distribution License 1.0**. See [`LICENSE`](LICENSE).
 
@@ -30,21 +30,6 @@ No external runtimes or vendor libraries are required.
    - Unlocks all CLI subcommands (`convert` to `mzML`/`mzPeak`/`MGF`, `mzML` inputs, `info`, and `features`) according to the group policy bound to your license.
    - Override certificate locations with `--license <PATH>` / `MZFORGE_LICENSE_FILE` (for `mzforge.lic`), or `MZFORGE_PUBLIC_LICENSE_FILE` (for cached `public.lic`).
    - Run `mzforge deactivate` (alias `reset`) to remove a local certificate and return to `public-anon` mode.
-
----
-
-## Supported Mass Spectrometry Formats
-
-| Vendor / Format | Input Support | Output Support | Notes |
-| :--- | :--- | :--- | :--- |
-| SCIEX `.wiff2` + `.wiff.scan` | Vendor (public + licensed) | `mzML`, `mzPeak` (public + licensed); `MGF` (licensed) | Passing `.wiff` resolves only when sibling `.wiff2` exists |
-| Thermo `.raw` | Vendor (public + licensed) | `mzML`, `mzPeak` (public + licensed); `MGF` (licensed) | Pure-Rust decoder, no MSFileReader required |
-| Agilent `.d` | Vendor (public + licensed) | `mzML`, `mzPeak` (public + licensed); `MGF` (licensed) | Decodes `AcqData/` natively |
-| Bruker `.d` (`analysis.tdf`) | Vendor (public + licensed) | `mzML`, `mzPeak` (public + licensed); `MGF` (licensed) | TDF supported; TSF unsupported |
-| Waters `.raw` directory | Vendor (public + licensed) | `mzML`, `mzPeak` (public + licensed); `MGF` (licensed) | Decodes `_HEADER.TXT` / `_FUNC*.DAT` natively |
-| Shimadzu `.lcd` / `.qgd` | Vendor (public + licensed) | `mzML`, `mzPeak` (public + licensed); `MGF` (licensed) | Pure-Rust OLE2 decoder |
-| PSI-MS `mzML` 1.1.0 | Licensed only | `mzML`, `mzPeak`, `MGF` (licensed) | `float32`/`float64`, zlib, indexed SHA-1 |
-| `mzPeak` (Arrow / Parquet) | — | `mzPeak` (public from vendor; licensed from `mzML`) | Streaming Parquet output |
 
 ---
 
