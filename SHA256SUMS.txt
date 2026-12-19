@@ -1,0 +1,4 @@
+2eeec2f9c61fe1cfbaf361695c151831b3bc3be4eba1bb0cd55b665f6ba4e5cf  mzforge.exe
+1b9e9fd809f265c4a0efacf16514039a7bdfc0dc882fca860bd421eebb1963df  mzforge
+a32c731f9db54f26a4544c2715479a13ed598b8571ffc1fa5c4da50d29e4af7b  wheels/mzforge-1.0.5-cp311-abi3-win_amd64.whl
+907c08f70145bc28a5c8032e889dbf81e89cdcaaedb42ba4829160ed48d4b423  wheels/mzforge-1.0.5-cp311-abi3-manylinux_2_34_x86_64.whl
