@@ -1,3 +1,11 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/mzforge-lockup-dark-transparent.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/mzforge-lockup-light-transparent.svg">
+    <img alt="mzforge" src="docs/assets/mzforge-lockup-light-transparent.svg" height="96">
+  </picture>
+</p>
+
 # mzforge
 
 **`mzforge`** is a standalone, multi-vendor mass spectrometry converter and feature detector developed by Zamboni Lab at ETH Zurich. It decodes most proprietary vendor formats, centroids if needed, and creates compliant mzML, mzPeak, and more.
