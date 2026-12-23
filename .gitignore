@@ -1,0 +1,14 @@
+# License certificates and keys (never commit)
+mzforge.lic
+public.lic
+*.lic
+*.key
+.mzforge_quota_cache*
+
+# Converted mass spectrometry outputs
+*.mzML
+*.mzPeak
+*.mgf
+*.tsv
+*.featureXML
+*.json
