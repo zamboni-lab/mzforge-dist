@@ -20,6 +20,7 @@
 | :--- | :--- | :--- | :--- |
 | `mzforge.exe` | Windows | `x86_64` | Single self-contained CLI executable (with built-in CUDA & `wgpu` DX12/Vulkan GPU support) |
 | `mzforge` | Linux / WSL2 | `x86_64` | Single self-contained CLI executable (baseline `x86_64`, glibc; built-in CUDA & `wgpu` Vulkan GPU support) |
+| `mzforge-macos-arm` | macOS | `arm64` | Single self-contained CLI executable (Apple Silicon; built-in `wgpu` Metal GPU support) |
 
 No external runtimes or vendor libraries are required. Checksums are recorded in [`SHA256SUMS.txt`](SHA256SUMS.txt).
 
@@ -31,6 +32,7 @@ No external runtimes or vendor libraries are required. Checksums are recorded in
 | :--- | :--- | :--- | :--- |
 | `wheels/mzforge-1.0.10-cp311-abi3-win_amd64.whl` | Windows | `x86_64` (`win_amd64`) | Python `abi3` extension wheel (built-in CUDA & `wgpu` DX12/Vulkan GPU support) |
 | `wheels/mzforge-1.0.10-cp311-abi3-manylinux_2_34_x86_64.whl` | Linux | `x86_64` (`manylinux_2_34`) | Python `abi3` extension wheel (built-in CUDA & `wgpu` Vulkan GPU support) |
+| `wheels/mzforge-1.0.10-cp311-abi3-macosx_11_0_arm64.whl` | macOS | `arm64` (`macosx_11_0_arm64`) | Python `abi3` extension wheel (Apple Silicon; built-in `wgpu` Metal GPU support) |
 
 All builds include runtime-loaded **CUDA** (NVIDIA desktop and headless Linux/HPC; no CUDA SDK required on non-NVIDIA systems) and **`wgpu`** (**Vulkan**, **DirectX 12**, and **Metal** across AMD Radeon, NVIDIA, Intel, and Apple Silicon), with automatic CPU fallback in `auto` mode. Select explicitly with `--backend` / `backend=` (`auto`, `cpu`, `gpu`, `cuda`, `wgpu`, `vulkan`, `dx12`, `metal`). Python bindings never print to `stdout` or `stderr`.
 
@@ -40,6 +42,9 @@ uv pip install wheels/mzforge-1.0.10-cp311-abi3-win_amd64.whl
 
 # Linux / WSL2
 uv pip install wheels/mzforge-1.0.10-cp311-abi3-manylinux_2_34_x86_64.whl
+
+# macOS (Apple Silicon)
+uv pip install wheels/mzforge-1.0.10-cp311-abi3-macosx_11_0_arm64.whl
 ```
 
 ---
@@ -130,4 +135,16 @@ chmod +x ./mzforge
 ./mzforge features raw_dir/ -o feat_dir/ -f all --jobs 4 --verbose
 ./mzforge search feat_dir/ --library library.lib5 -o hits_dir/ --gpu-device auto
 ./mzforge deactivate
+```
+
+```bash
+# macOS (Apple Silicon) CLI
+chmod +x ./mzforge-macos-arm
+./mzforge-macos-arm activate <host:port>/<64-hex-claim-token>
+./mzforge-macos-arm status
+./mzforge-macos-arm info raw_dir/
+./mzforge-macos-arm convert run.wiff2 -f mgf -o run.mgf
+./mzforge-macos-arm features raw_dir/ -o feat_dir/ -f all --jobs 4 --verbose
+./mzforge-macos-arm search feat_dir/ --library library.lib5 -o hits_dir/ --gpu-device auto
+./mzforge-macos-arm deactivate
 ```
