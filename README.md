@@ -8,42 +8,42 @@
 
 # mzforge
 
-**`mzforge`** is a standalone, multi-vendor mass spectrometry converter, feature detector, and spectral library search tool developed by Zamboni Lab at ETH Zurich. It decodes proprietary vendor formats without vendor DLLs or external runtimes, centroids if needed, and creates compliant mzML, mzPeak, and MGF files.
+**`mzforge`** is a standalone, multi-vendor mass spectrometry converter, feature detector, and spectral library search tool developed by Zamboni Lab at ETH Zurich. It decodes proprietary vendor formats without vendor DLLs or external runtimes, reads plain or `.gz`-compressed `mzML` and `mzXML` inputs, centroids if needed, and creates compliant mzML, mzPeak, and MGF files.
 
 **Copyright & License**: Copyright (c) 2026 ETH Zurich (Zamboni Lab) — released under the **mzforge Noncommercial License 1.0** (noncommercial academic/personal research only; no for-profit, commercial, fee-for-service, or clinical/diagnostic use; no redistribution, reverse engineering, or license circumvention; commercial licenses via Zamboni Lab / ETH transfer at ETH Zurich). See [`LICENSE`](LICENSE) and [`THIRD_PARTY_NOTICES.txt`](THIRD_PARTY_NOTICES.txt).
 
 ---
 
-## Standalone CLI Executables (`v1.0.10`)
+## Standalone CLI Executables (`v1.0.11`)
 
 | File | Platform | Architecture | Description |
 | :--- | :--- | :--- | :--- |
-| `mzforge.exe` | Windows | `x86_64` | Single self-contained CLI executable (with built-in CUDA & `wgpu` DX12/Vulkan GPU support) |
-| `mzforge` | Linux / WSL2 | `x86_64` | Single self-contained CLI executable (baseline `x86_64`, glibc; built-in CUDA & `wgpu` Vulkan GPU support) |
-| `mzforge-macos-arm` | macOS | `arm64` | Single self-contained CLI executable (Apple Silicon; built-in `wgpu` Metal GPU support) |
+| `mzforge.exe` | Windows | `x86_64` | Single self-contained CLI executable (`v1.0.11`, built-in CUDA & `wgpu` DX12/Vulkan GPU support) |
+| `mzforge` | Linux / WSL2 | `x86_64` | Single self-contained CLI executable (`v1.0.11`, baseline `x86_64`, glibc `<= 2.34`; built-in CUDA & `wgpu` Vulkan GPU support) |
+| `mzforge-macos-arm` | macOS | `arm64` | Single self-contained CLI executable (`v1.0.10`, pending macOS `v1.0.11` rebuild; Apple Silicon, `wgpu` Metal GPU support) |
 
 No external runtimes or vendor libraries are required. Checksums are recorded in [`SHA256SUMS.txt`](SHA256SUMS.txt).
 
 ---
 
-## Python Wheels (`v1.0.10`, Python >= 3.11 `abi3`)
+## Python Wheels (`v1.0.11`, Python >= 3.11 `abi3`)
 
 | File | Platform | Architecture | Description |
 | :--- | :--- | :--- | :--- |
-| `wheels/mzforge-1.0.10-cp311-abi3-win_amd64.whl` | Windows | `x86_64` (`win_amd64`) | Python `abi3` extension wheel (built-in CUDA & `wgpu` DX12/Vulkan GPU support) |
-| `wheels/mzforge-1.0.10-cp311-abi3-manylinux_2_34_x86_64.whl` | Linux | `x86_64` (`manylinux_2_34`) | Python `abi3` extension wheel (built-in CUDA & `wgpu` Vulkan GPU support) |
-| `wheels/mzforge-1.0.10-cp311-abi3-macosx_11_0_arm64.whl` | macOS | `arm64` (`macosx_11_0_arm64`) | Python `abi3` extension wheel (Apple Silicon; built-in `wgpu` Metal GPU support) |
+| `wheels/mzforge-1.0.11-cp311-abi3-win_amd64.whl` | Windows | `x86_64` (`win_amd64`) | Python `abi3` extension wheel (`v1.0.11`, built-in CUDA & `wgpu` DX12/Vulkan GPU support) |
+| `wheels/mzforge-1.0.11-cp311-abi3-manylinux_2_34_x86_64.whl` | Linux | `x86_64` (`manylinux_2_34`) | Python `abi3` extension wheel (`v1.0.11`, built-in CUDA & `wgpu` Vulkan GPU support) |
+| `wheels/mzforge-1.0.10-cp311-abi3-macosx_11_0_arm64.whl` | macOS | `arm64` (`macosx_11_0_arm64`) | Python `abi3` extension wheel (`v1.0.10`, pending macOS `v1.0.11` rebuild; Apple Silicon, `wgpu` Metal GPU support) |
 
 All builds include runtime-loaded **CUDA** (NVIDIA desktop and headless Linux/HPC; no CUDA SDK required on non-NVIDIA systems) and **`wgpu`** (**Vulkan**, **DirectX 12**, and **Metal** across AMD Radeon, NVIDIA, Intel, and Apple Silicon), with automatic CPU fallback in `auto` mode. Select explicitly with `--backend` / `backend=` (`auto`, `cpu`, `gpu`, `cuda`, `wgpu`, `vulkan`, `dx12`, `metal`). Python bindings never print to `stdout` or `stderr`.
 
 ```bash
 # Windows (PowerShell / cmd)
-uv pip install wheels/mzforge-1.0.10-cp311-abi3-win_amd64.whl
+uv pip install wheels/mzforge-1.0.11-cp311-abi3-win_amd64.whl
 
 # Linux / WSL2
-uv pip install wheels/mzforge-1.0.10-cp311-abi3-manylinux_2_34_x86_64.whl
+uv pip install wheels/mzforge-1.0.11-cp311-abi3-manylinux_2_34_x86_64.whl
 
-# macOS (Apple Silicon)
+# macOS (Apple Silicon, v1.0.10 pending v1.0.11 rebuild)
 uv pip install wheels/mzforge-1.0.10-cp311-abi3-macosx_11_0_arm64.whl
 ```
 
@@ -91,7 +91,7 @@ Measured on a 28C/56T Xeon workstation with dual NVIDIA GPUs:
 
 1. **Issued License Mode (`mzforge.lic` via `mzforge activate`)**:
    - Contact **Zamboni Lab (ETH Zurich)** to apply for a license claim token, then activate with `mzforge activate <host:port>/<64-hex-claim-token>`.
-   - Unlocks CLI subcommands (`convert` to `mzML`/`mzPeak`/`MGF`, `mzML` inputs, `info`, `features`, and `search`) and Python APIs according to the group policy bound to your license.
+   - Unlocks CLI subcommands (`convert` to `mzML`/`mzPeak`/`MGF`, plain or `.gz`-compressed `mzML`/`mzXML` inputs, `info`, `features`, and `search`) and Python APIs according to the group policy bound to your license.
    - Override certificate locations with `--license <PATH>` or `MZFORGE_LICENSE_FILE`.
    - Run `mzforge deactivate` (alias `reset`) to remove a local `mzforge.lic` certificate.
 
